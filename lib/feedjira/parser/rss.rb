@@ -23,7 +23,7 @@ module Feedjira
       attr_accessor :feed_url
 
       def self.able_to_parse?(xml)
-        (/<rss|<rdf/ =~ xml) && !xml.include?("feedburner")
+        /<rss|<rdf/ =~ xml
       end
     end
   end
