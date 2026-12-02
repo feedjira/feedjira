@@ -12,9 +12,8 @@ describe Feedjira::Parser::RSS do
       expect(described_class).not_to be_able_to_parse(sample_atom_feed)
     end
 
-    it "returns false for an rss feedburner feed" do
-      able = described_class.able_to_parse? sample_rss_feed_burner_feed
-      expect(able).to be false
+    it "returns true for an rss feedburner feed" do
+      expect(described_class).to be_able_to_parse(sample_rss_feed_burner_feed)
     end
   end
 
