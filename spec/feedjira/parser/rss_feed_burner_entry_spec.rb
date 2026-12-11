@@ -79,6 +79,8 @@ describe Feedjira::Parser::RSSFeedBurnerEntry do
       content
       entry_id
       image
+      media_content_url
+      media_thumbnail_url
       published
       summary
       title

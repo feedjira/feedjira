@@ -141,6 +141,28 @@ describe Feedjira::Parser::RSSEntry do
     expect(entry.url).to be_nil
   end
 
+  it "exposes media thumbnail, media content, and enclosure urls separately" do
+    xml = <<~XML
+      <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+        <channel>
+          <item>
+            <title>Entry with several images</title>
+            <enclosure url="http://example.com/enclosure.jpg"/>
+            <media:content url="http://example.com/full.jpg">
+              <media:thumbnail url="http://example.com/thumb.jpg"/>
+            </media:content>
+          </item>
+        </channel>
+      </rss>
+    XML
+
+    entry = Feedjira.parse(xml).entries.first
+
+    expect(entry.media_thumbnail_url).to eq "http://example.com/thumb.jpg"
+    expect(entry.media_content_url).to eq "http://example.com/full.jpg"
+    expect(entry.enclosure_url).to eq "http://example.com/enclosure.jpg"
+  end
+
   it "returns nil when guid exists but is not a permalink" do
     xml = <<~XML
       <rss version="2.0">
