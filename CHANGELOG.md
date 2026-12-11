@@ -1,5 +1,13 @@
 # Feedjira Changelog
 
+## 4.1.0
+
+* Expose each RSS image URL on its own field (#593)
+* Add Google Trends RSS parser (#592)
+* Set image on YouTube entries from thumbnail (#591)
+* Call parse block with XML errors again (#590)
+* Let RSS parser accept FeedBurner feeds (#588)
+
 ## 4.0.4
 
 * Detect Atom feeds that declare the iTunes namespace as Atom, not ITunesRSS (#584)
