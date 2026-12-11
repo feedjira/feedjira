@@ -35,6 +35,10 @@ module Feedjira
         element :"media:content", as: :image, value: :url
         element :enclosure, as: :image, value: :url
 
+        element :"media:thumbnail", as: :media_thumbnail_url, value: :url
+        element :"media:content", as: :media_content_url, value: :url
+        element :enclosure, as: :enclosure_url, value: :url
+
         element :comments
 
         elements :category, as: :categories
