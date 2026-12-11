@@ -65,6 +65,10 @@ describe Feedjira::Parser::AtomYoutubeEntry do
       expect(@entry.media_thumbnail_url).to eq "https://i2.ytimg.com/vi/5shykyfmb28/hqdefault.jpg"
     end
 
+    it "has the image from the media:thumbnail element" do
+      expect(@entry.image).to eq "https://i2.ytimg.com/vi/5shykyfmb28/hqdefault.jpg"
+    end
+
     it "has the custom media thumbnail width" do
       expect(@entry.media_thumbnail_width).to eq "480"
     end
