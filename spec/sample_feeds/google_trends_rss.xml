@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ht="https://trends.google.com/trending/rss" version="2.0">
+	<channel>
+		<title>Daily Search Trends</title>
+		<description>Recent searches</description>
+		<link>https://trends.google.com/trending/rss?geo=US</link>
+		<atom:link href="https://trends.google.com/trending/rss?geo=US" rel="self" type="application/rss+xml"/>
+		<item>
+			<title>ryan reynolds</title>
+			<ht:approx_traffic>500+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Fri, 11 Dec 2026 10:00:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3vxj6tBlwsfyqZSPsFR99JW_ifmViUy92dzH7_RU4IyueW9QA5GxT2yOi9aQ</ht:picture>
+			<ht:picture_source>People.com</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Hugh Jackman and Ryan Reynolds Show Off Their Superhero Physiques During Shirtless Beach Outing in Australia</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://people.com/hugh-jackman-ryan-reynolds-show-off-superhero-physiques-shirtless-beach-australia-12364421</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3vxj6tBlwsfyqZSPsFR99JW_ifmViUy92dzH7_RU4IyueW9QA5GxT2yOi9aQ</ht:news_item_picture>
+				<ht:news_item_source>People.com</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Bell rings early as Tribeca LOYAL smashes SOLAS Big Boat Challenge</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.sail-world.com/news/302109/Tribeca-LOYAL-smashes-SOLAS-Big-Boat-Challenge</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRIa-wly4I0nTNMVvyvzjlACwDWPdCQVTxnCU9Nu9xp-Ffztf2Mxg6Agsain4Q</ht:news_item_picture>
+				<ht:news_item_source>Sail-World.com</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>Hollywood hunks strip off on Bondi Beach</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.news.com.au/entertainment/celebrity-life/celebrity-photos/hollywood-hunks-ryan-reynolds-and-hugh-jackman-strip-off-on-bondi-beach/news-story/e62af8cc1e32b52e0ad5d68b0411790b</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRf1pd0GazLN-JIONaoXX3KIVLsBWZVDKbvc24PL0s3LZPjQwL6R4_D_rPrngc</ht:news_item_picture>
+				<ht:news_item_source>News.com.au</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>silver alert</title>
+			<ht:approx_traffic>5000+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=US</link>
+			<pubDate>Fri, 11 Dec 2026 09:50:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTx9KNUBeNws5wi7xpflUErPGKQvXdWqOvtGnFv7SlzXnh-c235hJqSpJb-_3A</ht:picture>
+			<ht:picture_source>KRCR</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>Silver Alert deactivated after missing Marysville woman located</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://krcrtv.com/news/local/silver-alert-issued-for-missing-65-year-old-sherry-parks</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTx9KNUBeNws5wi7xpflUErPGKQvXdWqOvtGnFv7SlzXnh-c235hJqSpJb-_3A</ht:news_item_picture>
+				<ht:news_item_source>KRCR</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>At-risk woman, 65, missing on foot in Marysville, police say</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.actionnewsnow.com/news/top-stories/at-risk-woman-65-missing-on-foot-in-marysville-police-say/article_870dc49d-b62e-48ef-9584-07f430157746.html</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEH_ptmBOSSLqaOxx2N9FmCs3LptMpQvkkmC8w52ZKFP4usbUiiPkmBN4ygT0</ht:news_item_picture>
+				<ht:news_item_source>Action News Now</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>California CHP Deactivates Silver Alert After Marysville Woman Found</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.limapagi.id/en/marysville-woman-silver-alert-deactivated</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTr1WehyK8ZNNJPENtfE1-qItIaUm060OlL3PpBpM6j92idq37eCtcpIz0ILwg</ht:news_item_picture>
+				<ht:news_item_source>Limapagi</ht:news_item_source>
+			</ht:news_item>
+		</item>
+	</channel>
+</rss>

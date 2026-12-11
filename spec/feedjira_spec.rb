@@ -165,6 +165,12 @@ RSpec.describe Feedjira do
       expect(actual_parser).to eq described_class::Parser::RSSFeedBurner
     end
 
+    it "with a google trends feed it returns the RSSGoogleTrends parser" do
+      xml = sample_google_trends_rss_feed
+      actual_parser = described_class.parser_for_xml(xml)
+      expect(actual_parser).to eq described_class::Parser::RSSGoogleTrends
+    end
+
     it "with an rss 2.0 feed it returns the RSS parser" do
       xml = sample_rss_feed
       actual_parser = described_class.parser_for_xml(xml)
