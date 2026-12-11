@@ -50,11 +50,15 @@ module Feedjira
 
   extend Configuration
 
-  # Parse XML with first compatible parser
+  # Parse XML with first compatible parser. If a block is given, it is called
+  # with a message for each XML error found while parsing.
   #
   # @example
   #   xml = HTTParty.get("http://example.com").body
   #   Feedjira.parse(xml)
+  #
+  # @example Handling XML errors
+  #   Feedjira.parse(xml) { |message| warn(message) }
   def parse(xml, parser: nil, &block)
     parser ||= parser_for_xml(xml)
 

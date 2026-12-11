@@ -222,7 +222,7 @@ Style/DateTime:
   Exclude:
     - 'lib/feedjira/feed_entry_utilities.rb'
 
-# Offense count: 8
+# Offense count: 9
 # This cop supports safe autocorrection (--autocorrect).
 # Configuration parameters: AllowedCops.
 Style/DisableCopsWithinSourceCodeDirective:
@@ -231,6 +231,7 @@ Style/DisableCopsWithinSourceCodeDirective:
     - 'lib/feedjira/parser/atom_google_alerts.rb'
     - 'lib/feedjira/rss_entry_utilities.rb'
     - 'spec/feedjira/feed_utilities_spec.rb'
+    - 'spec/feedjira_spec.rb'
 
 # Offense count: 14
 # Configuration parameters: AllowedConstants.

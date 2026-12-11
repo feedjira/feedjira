@@ -29,6 +29,17 @@ feed.entries.first.title
 # => "Announcing version 3.0"
 ```
 
+Feedjira is forgiving and will still parse XML that has errors, such as a feed
+that was cut off. To find out about these errors, pass a block, which is called
+with a message for each one:
+
+```ruby
+feed = Feedjira.parse(xml) { |message| warn(message) }
+```
+
+Which errors are reported depends on the XML parser in use. Oga, for example,
+does not report missing closing tags.
+
 ## Specifying parser
 
 If you have the XML and just want to provide a parser class for one parse, you

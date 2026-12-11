@@ -12,10 +12,12 @@ module Feedjira
     end
 
     module ClassMethods
-      def parse(xml, &)
+      # The optional block is called with a message for each XML error found
+      # while parsing.
+      def parse(xml, &on_error)
         xml = strip_whitespace(xml)
         xml = preprocess(xml) if preprocess_xml
-        super(xml, &)
+        super(xml, on_error)
       end
 
       def preprocess(xml)
