@@ -86,6 +86,28 @@ RSpec.describe Feedjira do
       end
     end
 
+    context "when a block is given" do
+      it "calls the block with XML errors" do
+        skip "Oga does not report missing closing tags" if SAXMachine.handler == :oga # rubocop:disable RSpec/Pending
+
+        xml = sample_rss_feed.sub("</rss>", "")
+        messages = []
+
+        feed = described_class.parse(xml) { |message| messages << message }
+
+        expect(feed.title).to eq "Tender Lovemaking"
+        expect(messages).not_to be_empty
+      end
+
+      it "does not call the block for valid XML" do
+        messages = []
+
+        described_class.parse(sample_rss_feed) { |message| messages << message }
+
+        expect(messages).to be_empty
+      end
+    end
+
     context "when there's no available parser" do
       it "raises described_class::NoParserAvailable" do
         expect do
