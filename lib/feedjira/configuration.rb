@@ -61,6 +61,7 @@ module Feedjira
       [
         Feedjira::Parser::ITunesRSS,
         Feedjira::Parser::RSSFeedBurner,
+        Feedjira::Parser::RSSGoogleTrends,
         Feedjira::Parser::GoogleDocsAtom,
         Feedjira::Parser::AtomYoutube,
         Feedjira::Parser::AtomFeedBurner,
