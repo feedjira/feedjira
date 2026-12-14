@@ -67,5 +67,15 @@ module Feedjira
         expect(@feed.entries.size).to eq 20
       end
     end
+
+    describe "parsing a feed without items" do
+      let(:json) { '{"version":"https://jsonfeed.org/version/1","title":"Empty"}' }
+
+      it "returns an empty array of entries" do
+        feed = JSONFeed.parse(json)
+
+        expect(feed.entries).to eq []
+      end
+    end
   end
 end

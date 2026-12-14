@@ -36,6 +36,8 @@ module Feedjira
       private
 
       def parse_items(items)
+        return [] if items.nil?
+
         items.map do |item|
           Feedjira::Parser::JSONFeedItem.new(item)
         end
