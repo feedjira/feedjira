@@ -26,7 +26,7 @@ Gem::Specification.new do |s|
     "rubygems_mfa_required" => "true"
   }
 
-  s.files         = `git ls-files`.split("\n")
+  s.files         = Dir.glob("lib/**/*.rb", base: __dir__) + %w[CHANGELOG.md LICENSE README.md]
   s.require_paths = ["lib"]
 
   s.required_ruby_version = ">=3.1"
