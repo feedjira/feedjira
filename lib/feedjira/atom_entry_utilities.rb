@@ -32,7 +32,20 @@ module Feedjira
 
         elements :link, as: :links, value: :href
       end
+
+      add_source(mod)
     end
+
+    # Parses the source of an entry on its own, so that its title, id, links and
+    # categories are not taken for those of the entry. XHTML content can have
+    # <source> elements too (in <video>), so there can be more than one.
+    def self.add_source(mod)
+      mod.class_exec do
+        elements :source, as: :sources, class: Feedjira::Parser::AtomSource
+        private :sources
+      end
+    end
+    private_class_method :add_source
 
     def title
       @title ||=
@@ -46,6 +59,11 @@ module Feedjira
 
     def url
       @url ||= links.first
+    end
+
+    # An entry without an author has the author of its source.
+    def author
+      @author ||= sources.filter_map(&:author).first
     end
   end
 end
