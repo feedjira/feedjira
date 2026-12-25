@@ -203,6 +203,20 @@ describe Feedjira::FeedUtilities do
         expect(@feed.entries).to include(@new_entry)
         expect(@feed.entries).to include(@old_entry)
       end
+
+      it "adds each new entry once across repeated updates" do
+        @feed.update_from_feed(@updated_feed)
+        newest_entry = Feedjira::Parser::AtomEntry.new
+        newest_entry.url = "http://pauldix.net/newest.html"
+        newest_entry.entry_id = "entry_id_newest"
+        newest_feed = Feedjira::Parser::Atom.new
+        newest_feed.entries.push(newest_entry, @new_entry, @old_entry)
+
+        @feed.update_from_feed(newest_feed)
+
+        expect(@feed.entries).to eq [newest_entry, @new_entry, @old_entry]
+        expect(@feed.new_entries).to eq [@new_entry, newest_entry]
+      end
     end
 
     describe "#update_from_feed" do
