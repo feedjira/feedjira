@@ -12,7 +12,7 @@ module Feedjira
       def initialize(json)
         @json = json
         @entry_id = json.fetch("id")
-        @url = json.fetch("url")
+        @url = json.fetch("url", nil)
         @external_url = json.fetch("external_url", nil)
         @title = json.fetch("title", nil)
         @content = parse_content(json.fetch("content_html", nil), json.fetch("content_text", nil))
