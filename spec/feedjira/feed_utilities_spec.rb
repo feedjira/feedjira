@@ -306,6 +306,35 @@ describe Feedjira::FeedUtilities do
           expect(feed_one.new_entries).to eq []
         end
       end
+
+      context "when the entries have no urls" do
+        let(:url_one) { nil }
+        let(:url_two) { nil }
+
+        it "finds entries with unique ids" do
+          feed_one.update_from_feed feed_two
+          expect(feed_one.new_entries).to eq [entry_two]
+        end
+
+        context "when the entries have the same id" do
+          let(:id_two) { id_one }
+
+          it "does not find a new entry" do
+            feed_one.update_from_feed feed_two
+            expect(feed_one.new_entries).to eq []
+          end
+        end
+
+        context "when the entries have no ids" do
+          let(:id_one) { nil }
+          let(:id_two) { nil }
+
+          it "does not find a new entry" do
+            feed_one.update_from_feed feed_two
+            expect(feed_one.new_entries).to eq []
+          end
+        end
+      end
     end
   end
 end

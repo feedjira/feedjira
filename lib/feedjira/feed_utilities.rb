@@ -110,6 +110,8 @@ module Feedjira
     def new_entry?(entry, latest)
       nil_ids = entry.entry_id.nil? && latest.entry_id.nil?
       new_id = entry.entry_id != latest.entry_id
+      return new_id if entry.url.nil? && latest.url.nil?
+
       new_url = entry.url != latest.url
 
       (nil_ids || new_id) && new_url
