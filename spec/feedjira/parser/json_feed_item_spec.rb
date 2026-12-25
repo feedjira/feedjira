@@ -56,6 +56,13 @@ describe Feedjira::Parser::JSONFeedItem do
     expect(entry.updated).to eq updated
   end
 
+  it "falls back to date_modified for the published date" do
+    entry = described_class.new(params("date_modified" => "2017-06-02T22:05:47-07:00"))
+
+    published = Feedjira::Util::ParseTime.call "2017-06-02T22:05:47-07:00"
+    expect(entry.published).to eq published
+  end
+
   it "sets updated to nil when date_modified is not present" do
     entry = described_class.new(params)
 

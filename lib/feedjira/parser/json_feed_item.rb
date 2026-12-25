@@ -7,7 +7,7 @@ module Feedjira
       include FeedEntryUtilities
 
       attr_reader :json, :entry_id, :url, :external_url, :title, :content, :summary,
-                  :published, :updated, :image, :banner_image, :author, :categories
+                  :updated, :image, :banner_image, :author, :categories
 
       def initialize(json)
         @json = json
