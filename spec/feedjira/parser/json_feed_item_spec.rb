@@ -22,6 +22,12 @@ describe Feedjira::Parser::JSONFeedItem do
     expect(@entry.url).to eq "http://inessential.com/2017/06/02/james_dempsey_and_the_breakpoints_benefi"
   end
 
+  it "sets the url to nil when not present" do
+    entry = described_class.new(params.except("url"))
+
+    expect(entry.url).to be_nil
+  end
+
   it "parses the title" do
     expect(@entry.title).to eq "James Dempsey and the Breakpoints Benefit App Camp for Girls"
   end
