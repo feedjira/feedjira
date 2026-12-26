@@ -65,7 +65,7 @@ module Feedjira
       @updated = false
 
       UPDATABLE_ATTRIBUTES.each do |name|
-        @updated ||= update_attribute(feed, name)
+        @updated = true if update_attribute(feed, name)
       end
     end
 
