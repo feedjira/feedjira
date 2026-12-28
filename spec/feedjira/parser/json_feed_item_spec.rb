@@ -68,6 +68,12 @@ describe Feedjira::Parser::JSONFeedItem do
     expect(entry.author).to eq "John Doe"
   end
 
+  it "sets the author from the first JSON Feed 1.1 authors object" do
+    entry = described_class.new(params("authors" => [{ "name" => "Jane Doe" }, { "name" => "John Doe" }]))
+
+    expect(entry.author).to eq "Jane Doe"
+  end
+
   it "sets the author to nil when nested author object is not present" do
     entry = described_class.new(params)
 

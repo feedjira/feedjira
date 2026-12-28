@@ -21,7 +21,7 @@ module Feedjira
         @banner_image = json.fetch("banner_image", nil)
         @published = parse_published(json.fetch("date_published", nil))
         @updated = parse_updated(json.fetch("date_modified", nil))
-        @author = author_name(json.fetch("author", nil))
+        @author = author_name(json.fetch("author", nil) || json.fetch("authors", nil)&.first)
         @categories = json.fetch("tags", [])
       end
 
