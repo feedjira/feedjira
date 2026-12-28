@@ -158,6 +158,16 @@ describe Feedjira::FeedUtilities do
         expect(@feed.url).to eq @updated_feed.url
       end
 
+      it "updates every changed attribute" do
+        @updated_feed.title = "new title"
+        @updated_feed.url = "a new url"
+        @updated_feed.etag = "a new etag"
+        @feed.update_from_feed(@updated_feed)
+
+        expect(@feed).to have_attributes(title: "new title", url: "a new url", etag: "a new etag")
+        expect(@feed).to be_updated
+      end
+
       it "does not update the url if not changed" do
         @feed.update_from_feed(@updated_feed)
         expect(@feed).not_to be_updated
