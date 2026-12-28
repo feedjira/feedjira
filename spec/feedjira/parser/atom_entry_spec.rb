@@ -102,4 +102,56 @@ describe Feedjira::Parser::AtomEntry do
     @entry["title"] = "Foobar"
     expect(@entry.title).to eq "Foobar"
   end
+
+  context "when the entry has a source" do
+    def parse_entry(author: "")
+      xml = <<~XML
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <title>Shared articles</title>
+          <entry>
+            <content type="xhtml">
+              <div xmlns="http://www.w3.org/1999/xhtml"><video><source src="first.mp4"/></video></div>
+            </content>
+            <source>
+              <id>https://blog.example.org/</id>
+              <title>Example Blog</title>
+              <link href="https://blog.example.org/" rel="alternate" type="text/html"/>
+              <category term="Everything"/>
+              <author><name>Blog Author</name></author>
+              <updated>2026-12-20T10:00:00Z</updated>
+            </source>
+            <id>https://blog.example.org/?p=1</id>
+            <title type="html">First post</title>
+            <link href="https://blog.example.org/first-post"/>
+            <category term="News"/>
+            #{author}
+            <updated>2026-12-01T10:00:00Z</updated>
+          </entry>
+        </feed>
+      XML
+
+      Feedjira.parse(xml).entries.first
+    end
+
+    it "does not take values of the source for the entry" do
+      entry = parse_entry(author: "<author><name>Entry Author</name></author>")
+
+      expect(entry.title).to eq "First post"
+      expect(entry.id).to eq "https://blog.example.org/?p=1"
+      expect(entry.url).to eq "https://blog.example.org/first-post"
+      expect(entry.links).to eq ["https://blog.example.org/first-post"]
+      expect(entry.categories).to eq ["News"]
+      expect(entry.author).to eq "Entry Author"
+      expect(entry.updated).to eq Time.utc(2026, 12, 1, 10)
+    end
+
+    it "uses the author of the source when the entry has none" do
+      expect(parse_entry.author).to eq "Blog Author"
+    end
+  end
+
+  it "returns no author when there is neither an author nor a source" do
+    xml = load_sample("atom_simple_single_entry.xml")
+    expect(Feedjira.parse(xml).entries.first.author).to be_nil
+  end
 end
