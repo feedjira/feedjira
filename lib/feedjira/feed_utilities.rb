@@ -59,8 +59,9 @@ module Feedjira
     end
 
     def update_from_feed(feed)
-      self.new_entries += find_new_entries_for(feed)
-      entries.unshift(*new_entries)
+      found_entries = find_new_entries_for(feed)
+      self.new_entries += found_entries
+      entries.unshift(*found_entries)
 
       @updated = false
 
