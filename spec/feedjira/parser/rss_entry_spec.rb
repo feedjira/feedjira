@@ -54,6 +54,35 @@ describe Feedjira::Parser::RSSEntry do
     expect(@entry.id).to eq "http://tenderlovemaking.com/?p=198"
   end
 
+  it "uses the same id and url fallbacks for empty guids as for missing guids" do
+    xml = <<~XML
+      <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+        <channel>
+          <item>
+            <link>https://example.com/1</link>
+            <guid isPermaLink="false"/>
+          </item>
+          <item>
+            <link>https://example.com/2</link>
+            <guid><![CDATA[]]></guid>
+            <dc:identifier>second</dc:identifier>
+          </item>
+          <item><guid/></item>
+          <item><guid>no_buffer</guid></item>
+        </channel>
+      </rss>
+    XML
+
+    linked, identified, empty, literal = Feedjira.parse(xml).entries
+
+    expect(linked.entry_id).to be_nil
+    expect(linked.id).to eq "https://example.com/1"
+    expect(identified.id).to eq "second"
+    expect(empty.id).to be_nil
+    expect(empty.url).to be_nil
+    expect(literal.id).to eq "no_buffer"
+  end
+
   it "supports each" do
     expect(@entry).to respond_to :each
   end
